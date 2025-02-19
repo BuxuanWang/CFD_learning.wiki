@@ -1,12 +1,18 @@
 # 高斯公式
-空间中穿过某一封闭曲面 $S$ 的净通量等于净通量的散度在 $S$ 包围的控制体 $V$ 上的体积分。
+空间中穿过某一封闭曲面 $S$ 的净通量等于净通量的散度在 $S$ 包围的控制体 $V$ 上的体积分：
 
-$$\int \vec{v} \bullet \vec{n} \mathrm{d}S = \int \nabla \bullet \vec{v} \mathrm{d}V$$
+$$\oint_S \vec{\nu} \bullet \vec{n} \mathrm{d}S = \int_V \nabla \bullet \vec{\nu} \mathrm{d}V$$
 
-其中 $v$ 是流速， $n$ 是控制体表面的外法向量， $\nabla$ 是梯度算子。高斯公式同样适用于矢量和张量:
+其中 $v$ 是流速， $n$ 是控制体表面的外法向量， $\nabla$ 是梯度算子。用 CFD 中习惯的矢量表示:
 
-$$\oint \begin{bmatrix}
+$$\oint_S \begin{bmatrix}
 u\\
 v\\
 w
-\end{bmatrix}\bullet n \mathrm{d}S = \int \nabla \bullet v \mathrm{d}V$$
+\end{bmatrix}\bullet \vec{n} \mathrm{d}S = \int_V \begin{bmatrix}
+\frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}
+\end{bmatrix} \bullet \begin{bmatrix}
+u\\
+v\\
+w
+\end{bmatrix} \mathrm{d}V=\int_V \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z} \mathrm{d}V$$
